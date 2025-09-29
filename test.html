@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CV - Hoang Bao Minh</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      background: #fff;
+    }
+
+    /* Sidebar menu */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 160px;
+      height: 100%;
+      background-color: #222;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 20px;
+    }
+    .sidebar a {
+      text-decoration: none;
+      color: white;
+      padding: 12px;
+      text-align: center;
+      width: 100%;
+      display: block;
+      transition: 0.3s;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background-color: #1abc9c;
+      color: #fff;
+    }
+
+    /* Main content */
+    .content {
+      margin-left: 180px;
+      padding: 20px;
+      flex: 1;
+    }
+    section {
+      margin-bottom: 80px;
+      padding: 20px;
+      border-bottom: 1px solid #ddd;
+    }
+    h2 {
+      color: #1abc9c;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar Menu -->
+  <div class="sidebar">
+    <a href="#profile" class="active">Profile</a>
+    <a href="#experiences">Experiences</a>
+    <a href="#abilities">Abilities</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <section id="profile">
+      <h2>Profile</h2>
+      <p>I'm a third-year student passionate about IT and programming.</p>
+    </section>
+
+    <section id="experiences">
+      <h2>Experiences</h2>
+      <p>Details about education and working experience...</p>
+    </section>
+
+    <section id="abilities">
+      <h2>Abilities</h2>
+      <p>Python, Web development, SQL, Data Analysis...</p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <p>Small-scale web apps and Python-based data projects.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: hoangbaominh@example.com</p>
+    </section>
+  </div>
+
+  <script>
+    // Highlight active menu when scrolling
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".sidebar a");
+
+    window.onscroll = () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    };
+  </script>
+</body>
+</html>
